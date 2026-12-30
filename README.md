@@ -1,27 +1,42 @@
 # PaperTrace
 
-> A local-first provenance workspace for research numbers.
+<p align="center">
+  <img src="assets/readme/hero.svg" alt="PaperTrace research provenance workspace" width="100%" />
+</p>
 
-PaperTrace connects the numbers in a paper with the experiment records that produced them. It reads LaTeX tables, prose claims, CSV, JSON, JSONL and configuration files, then builds an evidence graph and a reviewable issue list.
+<p align="center"><strong>A local-first provenance workspace for research numbers.</strong><br />Connect every number in a paper to the evidence that produced it.</p>
 
-The goal is simple. Every number should have a path back to its source, every calculation should be reproducible, and every uncertain match should remain visibly uncertain.
+<p align="center">
+  <img src="https://img.shields.io/badge/local--first-12233f?style=flat-square" alt="local first" />
+  <img src="https://img.shields.io/badge/offline--ready-1f9d8b?style=flat-square" alt="offline ready" />
+  <img src="https://img.shields.io/badge/export-CSV%20%7C%20JSON%20%7C%20XLSX-ff7a67?style=flat-square" alt="export formats" />
+</p>
+
+PaperTrace reads LaTeX tables, prose claims, CSV, JSON, JSONL and configuration files. It builds an evidence graph and turns uncertain matches into a reviewable issue list.
+
+The product principle is simple. Every number should have a path back to its source, every calculation should be reproducible, and every uncertain match should remain visibly uncertain.
+
+## Product view
+
+<p align="center">
+  <img src="assets/readme/dashboard.svg" alt="PaperTrace dashboard preview" width="100%" />
+</p>
+
+The workspace keeps the important questions visible at a glance. Reviewers can see evidence coverage, open items and the reason each row needs attention.
 
 ## Why PaperTrace
 
 Research results are often split across a manuscript, a results folder, a recovery log and several configuration files. A paper may contain the final percentage while the experiment directory contains only a partial count, a different checkpoint or an unrecorded dataset variant.
 
-PaperTrace makes those boundaries explicit.
+PaperTrace makes those boundaries explicit. It never silently repairs a manuscript.
 
-```text
-paper.tex ───────┐
-                 ├─ parse ─┐
-results/ ────────┤         ├─ match ── verify ── export
-configs/ ────────┘         │
-run logs ───────────────────┘
+## Evidence lineage
 
-                 evidence graph
-        source → configuration → run → metric → paper claim
-```
+<p align="center">
+  <img src="assets/readme/lineage.svg" alt="PaperTrace evidence lineage graph" width="100%" />
+</p>
+
+Each value can be followed from its source file through a run and metric to the claim in the manuscript. Hashes, configuration references and formulas remain part of the same chain.
 
 ## What it checks
 
@@ -35,9 +50,27 @@ run logs ───────────────────┘
 - Role allocation tables with duplicate outcomes
 - Missing links that need an additional record or a human decision
 
-PaperTrace does not silently repair a manuscript. It separates confirmed matches, computed values, partial evidence, leads and unresolved records.
+PaperTrace separates confirmed matches, computed values, partial evidence, leads and unresolved records.
+
+## Review workflow
+
+<p align="center">
+  <img src="assets/readme/workflow.svg" alt="PaperTrace review workflow" width="100%" />
+</p>
+
+1. Parse the paper and experiment records into normalized metrics.
+2. Group candidates by model, dataset, configuration, checkpoint and seed.
+3. Match headerless records one-to-one and preserve ties as ambiguity.
+4. Recompute formulas and use precision-aware count constraints.
+5. Verify configuration hashes and static script references when available.
+6. Draw the source-to-claim lineage graph.
+7. Export only what the evidence supports and label everything else for review.
 
 ## Exports
+
+<p align="center">
+  <img src="assets/readme/exports.svg" alt="PaperTrace export formats" width="100%" />
+</p>
 
 | Format | Best for |
 | --- | --- |
@@ -60,23 +93,9 @@ Open `PaperTrace.html` in a browser. Add a manuscript folder and an experiment-r
 
 For a read-only server scan, use an SSH alias and a project directory. The scanner copies a local snapshot of the files it needs and does not write to the server.
 
-## Evidence model
-
-PaperTrace uses structural evidence before numerical similarity.
-
-1. Parse the paper and experiment records into normalized metrics.
-2. Group candidates by model, dataset, configuration, checkpoint and seed.
-3. Match headerless records one-to-one and preserve ties as ambiguity.
-4. Recompute formulas and use precision-aware count constraints.
-5. Verify configuration hashes and static script references when available.
-6. Draw the source-to-claim lineage graph.
-7. Export only what the evidence supports and label everything else for review.
-
-This design makes the tool useful when the data is incomplete. A missing experiment setting becomes a visible gap instead of an invented match.
-
 ## Privacy and safety
 
-PaperTrace is local-first. The release package contains only the application and generic documentation. It does not contain papers, experiment outputs, server names, account identifiers or credentials.
+PaperTrace is local-first. The release package contains only the application, visual assets and generic documentation. It does not contain papers, experiment outputs, server names, account identifiers or credentials.
 
 Server access is read-only by default. Keep connection details in a local `PaperTrace.local.json` file and never commit secrets. The application skips common caches, model weights and credential-like files during a scan.
 
@@ -87,6 +106,7 @@ core/       parsing, matching, consistency and reports
 desktop/    Electron shell and read-only scanner
 ui/         offline interface, review table and lineage graph
 tools/      standalone build scripts
+assets/     product visuals and README diagrams
 tests/      core, UI and desktop regression tests
 ```
 
